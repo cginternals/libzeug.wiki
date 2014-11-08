@@ -19,7 +19,10 @@ MyObject::MyObject()
 :   short_value(-13)
 {
     // Create properties with accessors ...
-    addProperty<short>("short_value", this, &MyObject::getter, &MyObject::setter);
+    addProperty<short>(
+        "short_value", this, 
+        &MyObject::getter, 
+        &MyObject::setter);
 
     // ... or with a value. The value will be stored inside the property.
     addProperty<bool>("bool_value", true);
@@ -29,7 +32,7 @@ MyObject::MyObject()
     PropertyGroup * subGroup = addGroup("sub_group");
     
     // Create your property elsewhere.
-    Property<float> * floatProperty = new Property<float>("float_value", 0.32f);
+    auto * floatProperty = new Property<float>("float_value", 0.32f);
     subGroup->addProperty(floatProperty);
 }
 ```
@@ -67,10 +70,16 @@ There are `std::function`-based iterator functions to loop through all propertie
 ```C++
 MyObject object;
 
-object.forEach([] (AbstractProperty & property) { std::cout << property.name() << std::endl; });
+object.forEach([] (AbstractProperty & property) 
+    { 
+        std::cout << property.name() << std::endl; 
+    });
 // >> "short_value" \n "bool_value" \n "sub_group" \n
 
-object.forEachValue([] (AbstractValueProperty & property) { std::cout << property.toString() << std::endl });
+object.forEachValue([] (AbstractValueProperty & property) 
+    { 
+        std::cout << property.toString() << std::endl 
+    });
 // >> -13 \n true \n
 ```
 
