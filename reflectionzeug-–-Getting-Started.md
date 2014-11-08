@@ -29,7 +29,7 @@ MyObject::MyObject()
     // ... or with a value. The value will be stored inside the property.
     addProperty<bool>("bool_value", true);
 
-    // Because `PropertyGroup` also inherits from `AbstractProperty`, 
+    // Because `PropertyGroup` inherits from `AbstractProperty` as well, 
     // you can nest them and thus create hierarchies.
     PropertyGroup * subGroup = addGroup("sub_group");
     
