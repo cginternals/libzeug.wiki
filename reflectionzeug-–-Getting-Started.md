@@ -1,4 +1,4 @@
-Starting point is the `PropertyGroup` or – if you also want to make functions reflective – `Object`. Inherit from one of it and you are ready to start.
+Starting point is the `PropertyGroup` class or – if you also want to make functions reflective – `Object`. Inherit from one of it and you are ready to start.
 
 ### 1. Adding properties
 The easiest way to add properties to your `PropertyGroup` is to use one of the `addProperty()` convenience methods.
