@@ -4,7 +4,9 @@ Starting point is the `PropertyGroup` or – if you also want to make functions 
 The easiest way to add properties to your `PropertyGroup` is to use one of the `addProperty()` convenience methods.
 
 ```C++
-class MyObject : public reflectionzeug::Object
+using namespace reflectionzeug;
+
+class MyObject : public Object
 {
 public:
     MyObject();
