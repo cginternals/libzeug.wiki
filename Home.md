@@ -7,3 +7,4 @@ ___
 ### reflectionzeug
 
 * [Getting Started](reflectionzeug-–-Getting-Started)
+* [Property Hierarchy](reflectionzeug-–-Property-Hierarchy)
