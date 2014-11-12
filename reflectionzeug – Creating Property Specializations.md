@@ -1,6 +1,17 @@
 ### Adding a single specialization
 
-Let us assume that you have a project using Qt and you want to create a specialization for `QColor` that implements the `ColorPropertyInterface`. You will have to do the following steps to achieve that:
+If you want to add a custom type, which you implemented yourself, and you don't want it to implement any interface, then, because any not explicitly specialized property inherits from [`ClassProperty`](https://github.com/hpicgs/libzeug/blob/master/source/reflectionzeug/include/reflectionzeug/ClassProperty.h), you can just adapt your class so that it complies to the following implicit interface:
+
+``` C++
+class YourClass
+{
+public:
+   std::string toString();
+   static bool fromString(std::string string, bool * ok);
+};
+```
+
+However, if you have a project using Qt and you want to create a specialization for `QColor` that implements the `ColorPropertyInterface`, you will have to do the following steps to achieve that:
 
 1. Create a new class that inherits from `ValueProperty`, and pass `QColor` and `ColorPropertyInterface` as template arguments.
 2. Forward its constructor.
@@ -73,3 +84,6 @@ class PropertyClass<QColor>
 
 } // namespace reflectionzeug
 ```
+
+### Adding a group of specializations
+
