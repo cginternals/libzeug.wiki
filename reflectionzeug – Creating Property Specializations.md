@@ -14,7 +14,8 @@ Let us assume that you have a project using Qt and you want to create a speciali
 
 using namespace reflectionzeug;
 
-class QColorProperty : public ValueProperty<QColor, ColorPropertyInterface>
+class QColorProperty : 
+   public ValueProperty<QColor, ColorPropertyInterface>
 {
    template <typename... Arguments>
    QColorProperty(Arguments&&... args)
