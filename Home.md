@@ -14,3 +14,4 @@ ___
 
 * [Getting Started](reflectionzeug-–-Getting-Started)
 * [Property Hierarchy](reflectionzeug-–-Property-Hierarchy)
+* [Creating Property Specializations](reflectionzeug-–-Creating-Property-Specializations)
