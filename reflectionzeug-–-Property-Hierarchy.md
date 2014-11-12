@@ -1,6 +1,6 @@
 The base class of all properties is `AbstractProperty`, which has two subclasses: `AbstractValueProperty`, whose subclasses store single values, and `AbstractPropertyCollection`, whose subclasses are property collections, which consist of multiple properties. 
 
-The most important property collection is `PropertyGroup`, which stores arbitrary properties in a map using its name as the key. The other type of property collection are array properties, which are instantiations of the `ArrayProperty` template. While they store an `std::array` of any type and length, they also manage a list of properties for each single value.
+The most important property collection is `PropertyGroup`, which stores arbitrary properties in a map using their names as the keys. The other type of property collection are array properties, which are instantiations of the `ArrayProperty` template. While they store an `std::array` of any type and length, they also manage a list of properties for each single value.
  
 In order to access, e.g., all floating point properties in a uniform way, there is a `FloatingPointPropertyInterface` that derives from `AbstractValueProperty`. 
 
