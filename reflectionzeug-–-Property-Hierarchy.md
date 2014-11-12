@@ -6,7 +6,7 @@ In order to access, e.g., all floating point properties in a uniform way, there 
 
 [[views/class_diagram_1.png|alt=class_diagram_1]]
 
-TODO: add description
+The storage of actual values is implemented in the `ValueProperty` template. It is a mixin, which means it can inherit from any class. However, its superclass must be derived from `AbstractValueProperty`. As a result, properties that conform to a specific trait, e.g., “is floating point”, can inherit from the `FloatingPointPropertyInterface`, so that they can be accessed uniformly. The additional interface is then implemented in a subclass.
 
 [[views/class_diagram_2.png|alt=class_diagram_2]]
 
