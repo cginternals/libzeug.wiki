@@ -84,6 +84,3 @@ class PropertyClass<QColor>
 
 } // namespace reflectionzeug
 ```
-
-### Adding a group of specializations
-
