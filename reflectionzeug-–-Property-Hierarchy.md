@@ -6,5 +6,7 @@ In order to access, e.g., all floating point properties in a uniform way, there 
 
 [[views/class_diagram_1.png|alt=class_diagram_1]]
 
+TODO: add description
+
 [[views/class_diagram_2.png|alt=class_diagram_2]]
 
