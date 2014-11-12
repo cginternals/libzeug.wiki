@@ -30,7 +30,6 @@ class QColorProperty : public ValueProperty<QColor, ColorPropertyInterface>
    bool fromString(const std::string & string)
    {
        QColor value;
-
        QColor value.setNamedColor(QString::fromStdString(string));
     
        if (!value.isValid())
@@ -43,12 +42,20 @@ class QColorProperty : public ValueProperty<QColor, ColorPropertyInterface>
    Color toColor() const
    {
        QColor color = this->value();
-       return Color(color.red(), color.green(), color.blue(), color.alpha());
+       return Color(
+           color.red(), 
+           color.green(), 
+           color.blue(), 
+           color.alpha());
    }
 
    bool fromColor(const Color & color)
    {
-       this->setValue(QColor(color.red(), color.green(), color.blue(), color.alpha()));
+       this->setValue(QColor(
+           color.red(), 
+           color.green(), 
+           color.blue(), 
+           color.alpha()));
        return true;
    }
 };
