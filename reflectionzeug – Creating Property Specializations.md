@@ -11,7 +11,7 @@ public:
 };
 ```
 
-However, if you have a project using Qt and you want to create a specialization for `QColor` that implements the `ColorPropertyInterface`, you will have to do the following steps to achieve that:
+However, let's assume that you have a project using Qt and you want to create a specialization for `QColor` that implements the `ColorPropertyInterface`, you will have to do the following steps to achieve that:
 
 1. Create a new class that inherits from `ValueProperty`, and pass `QColor` and `ColorPropertyInterface` as template arguments.
 2. Forward its constructor.
