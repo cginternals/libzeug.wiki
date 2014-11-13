@@ -144,10 +144,10 @@ namespace
 {
 
 template <typename Type>
-struct isFixedArray : public std::false_type {};
+struct isFixedString : public std::false_type {};
 
 template <size_t N>
-struct isFixedArray<FixedString<N>> : public std::true_type {};
+struct isFixedString <FixedString<N>> : public std::true_type {};
 
 } // namespace
 
@@ -155,7 +155,7 @@ namespace reflectionzeug
 {
 
 template <typename Type>
-struct PropertyClass<Type, EnableIf<isFixedArray<Type>>>
+struct PropertyClass<Type, EnableIf<isFixedString<Type>>>
 {
     using Type = FixedStringProperty<Type>;
 };
