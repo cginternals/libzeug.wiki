@@ -28,6 +28,7 @@ using namespace reflectionzeug;
 class QColorProperty : 
    public ValueProperty<QColor, ColorPropertyInterface>
 {
+public:
    template <typename... Arguments>
    QColorProperty(Arguments&&... args)
    :   ValueProperty<QColor, ColorPropertyInterface>(std::forward<Arguments>(args)...)
@@ -77,7 +78,7 @@ namespace reflectionzeug
 {
 
 template <>
-class PropertyClass<QColor>
+struct PropertyClass<QColor>
 {
     using Type = QColorProperty;
 }
@@ -87,12 +88,15 @@ class PropertyClass<QColor>
 
 ### Adding a class of specializations
 
+TODO: add description
+
 ```C++
 #include <array>
 #include <reflectionzeug/Property.h>
 
 using namespace reflectionzeug;
-template <uint Size>
+
+template <size_t Size>
 class FixedString
 {
     static FixedString<Size> fromString(const std::string & string, bool * ok);
@@ -107,5 +111,55 @@ private:
     std::array<char, Size> m_array;
 };
 
+template <typename Type>
+class FixedStringProperty : 
+    public ValueProperty<Type, StringPropertyInterface>
+{
+public:
+   template <typename... Arguments>
+   FixedStringProperty(Arguments&&... args)
+   :   ValueProperty<Type, StringPropertyInterface>(std::forward<Arguments>(args)...)
+   {
+   }
+
+   std::string toString() const
+   {
+       return this->value().toString();
+   }
+
+   bool fromString(const std::string & string)
+   {
+       bool ok;
+       Type value = Type::fromString(string, &ok);
+
+       if (!ok)
+           return false;
+    
+       this->setValue(value);
+       return true;
+   }
+};
+
+namespace 
+{
+
+template <typename Type>
+struct isFixedArray : public std::false_type {};
+
+template <size_t N>
+struct isFixedArray<A<N>> : public std::true_type {};
+
+} // namespace
+
+namespace reflectionzeug
+{
+
+template <typename Type>
+struct PropertyClass<Type, EnableIf<isFixedArray<Type>>>
+{
+    using Type = FixedStringProperty<Type>;
+};
+
+} // namespace reflectionzeug
 
 ```
