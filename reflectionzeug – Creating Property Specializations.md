@@ -86,9 +86,16 @@ struct PropertyClass<QColor>
 } // namespace reflectionzeug
 ```
 
-### Adding a class of specializations
+### Adding a group of specializations
 
-TODO: add description
+Let's assume you have `FixedString` template class, which takes the number of characters as template argument, and you want to add property specializations for instantiations of it that implement the `StringPropertyInterface`.
+
+1. Create a new template class that takes a type as parameter and derive it from `ValueProperty`. Pass the template type  and `StringPropertyInterface` as template arguments.
+2. Forward its constructor.
+3. Complete the `AbstractValueProperty` interface, i.e., implement `toString()` and `fromString()`.
+4. Implement the `StringPropertyInterface`. (Nothing to do because it doesn't declare any extra methods.)
+5. Define a type trait for `FixedString`. (See the [type trait docs](http://www.cplusplus.com/reference/type_traits/) for help and [specialization_helpers.h](https://github.com/hpicgs/libzeug/blob/master/source/reflectionzeug/include/reflectionzeug/specialization_helpers.h) for more examples)
+6. Specialize the `PropertyClass` template using [SFINAE](http://en.wikibooks.org/wiki/More_C%2B%2B_Idioms/SFINAE).
 
 ```C++
 #include <array>
