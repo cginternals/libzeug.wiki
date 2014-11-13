@@ -7,7 +7,7 @@ class YourClass
 {
 public:
    std::string toString();
-   static bool fromString(std::string string, bool * ok);
+   static YourClass fromString(std::string string, bool * ok);
 };
 ```
 
@@ -83,4 +83,29 @@ class PropertyClass<QColor>
 }
 
 } // namespace reflectionzeug
+```
+
+### Adding a class of specializations
+
+```C++
+#include <array>
+#include <reflectionzeug/Property.h>
+
+using namespace reflectionzeug;
+template <uint Size>
+class FixedString
+{
+    static FixedString<Size> fromString(const std::string & string, bool * ok);
+
+public:
+    FixedString();    
+    FixedString(const std::array<char, Size> & array);
+
+    std::string toString() const;
+    
+private:
+    std::array<char, Size> m_array;
+};
+
+
 ```
