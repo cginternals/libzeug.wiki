@@ -10,6 +10,5 @@ The storage of actual values is implemented in the `ValueProperty` template. It 
 
 [[views/class_diagram_2.png|alt=class_diagram_2]]
 
-Finally, all property specializations are aggregated within the `Property` template. This is done via template specialization as well as SFINAE ([Substitution failure is not an error](http://de.wikipedia.org/wiki/Substitution_failure_is_not_an_error)) and is best understood by looking at the [source code](https://github.com/hpicgs/libzeug/blob/master/source/reflectionzeug/include/reflectionzeug/Property.h).
-
+Finally, all property specializations are aggregated within the `Property` template. This is done via template specialization as well as SFINAE ([Substitution failure is not an error](http://en.wikibooks.org/wiki/More_C%2B%2B_Idioms/SFINAE)) and is best understood by looking at the [source code](https://github.com/hpicgs/libzeug/blob/master/source/reflectionzeug/include/reflectionzeug/Property.h).
 
