@@ -147,7 +147,7 @@ template <typename Type>
 struct isFixedArray : public std::false_type {};
 
 template <size_t N>
-struct isFixedArray<A<N>> : public std::true_type {};
+struct isFixedArray<FixedString<N>> : public std::true_type {};
 
 } // namespace
 
