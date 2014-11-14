@@ -57,7 +57,7 @@ AbstractProperty * boolProperty = object.property("bool_value");
 Property<float> * floatProperty = object.property<float>("sub_group/float_value");
 ```
 
-`PropertyGroup`s preserve the order in which the properties were added, so they can be accessed by indeces.
+`PropertyGroup`s preserve the order in which the properties were added, so they can be accessed by indices.
 
 ```C++
 MyObject object;
