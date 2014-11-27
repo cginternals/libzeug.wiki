@@ -13,7 +13,7 @@ auto doubleValue = Variant{4.0};
 
 ### 2. Storing arbitrary types
 
-For all other types, use the static template method `fromValue()`
+For all other types, use the static template method `Variant::fromValue()`
 
 ```C++
 auto colorValue = Variant::fromValue<Color>({255, 0, 0});
@@ -68,10 +68,52 @@ if (variant.isMap())
 
 ### 5. Conversions
 
-ToDo: insert text.
+Variants has a generic conversion mechanism to convert values into other types than stored. The `Variant` class inherently supports the implicit conversions of built-in data types as well as from and to `std::string`. `VariantArray` and `VariantMap` can also be converted to `std::string` represented in a JSON format.
+
+```C++
+auto boolValue = Variant{true};
+
+if (bool.canConvert<std::string>())
+{
+    auto boolString = boolValue.value<std::string>();
+    std::cout << "boolValue = " << string << std::endl;
+    // >> boolValue = true
+}
+```
+
+### 6. Adding own conversions
+
+You can add you own conversions with various overloads of the static template method `Variant::registerConverter()`.
+
+```C++
+Variant::registerConverter<Color, std::string>(&Color::toString);
+auto whiteColor = Variant::fromValue(Color{255, 255, 255, 255});
+auto colorString = whiteColor.value<std::string>();
+std::cout << colorString << std::endl;
+// >> "#FFFFFFFF"
+
+Variant::registerConverter<Weather, std::string>(
+    [] (Weather value) -> std::string
+    {
+        switch (value)
+        {
+        Weather::Sunny:
+            return "Sunny";
+        Weather::Foggy:
+            return "Foggy";
+        Weather::Rainy:
+            return "Rainy";
+        }
+    });
+auto weatherValue = Variant::fromValue(Weather::Foggy);
+auto weatherString = weatherValue.value<std::string>();
+std::cout << weatherString << std::endl;
+// >> "Foggy"
+```
 ___
 Examples assume the following includes and usings:
 ```C++
+#include <iostream>
 #include <relfectionzeug/Variant.h>
 #include <reflectionzeug/Color.h>
 using namespace reflectionzeug;
