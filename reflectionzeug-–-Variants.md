@@ -91,7 +91,8 @@ auto whiteColor = Variant::fromValue(Color{255, 255, 255, 255});
 auto colorString = whiteColor.value<std::string>();
 std::cout << colorString << std::endl;
 // >> "#FFFFFFFF"
-
+```
+```C++
 Variant::registerConverter<Weather, std::string>(
     [] (Weather value) -> std::string
     {
