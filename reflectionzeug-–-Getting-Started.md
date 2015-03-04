@@ -6,36 +6,63 @@ The easiest way to add properties to your `PropertyGroup` is to use one of the `
 ```C++
 using namespace reflectionzeug;
 
+enum class MyEnum : char { Value1, Value2, Value3 };
+
 class MyObject : public Object
 {
 public:
     MyObject();
-    short getter() const;
-    void setter(short value);
+
+    int intValue() const;
+    void setIntValue(const int & value);
+
+    MyEnum enumValue() const;
+    void setEnumValue(MyEnum value);
+
+    float floatArrayAt(size_t i) const;
+    void setFloatArrayAt(size_t i, float element);
 
 private:
-   short short_value;
+    int m_intValue;
+    MyEnum m_enumValue;
+    std::array<float, 3> m_floatArray;
+    bool m_boolValue;
 };
 
 MyObject::MyObject()
-:   short_value(-13)
+:   Object{std::string("my_object")}
+,   m_intValue{-13}
+,   m_enumValue{MyEnum::Value1}
+,   m_floatArray{0.5f, 1.0f, 0.3f}
+,   m_boolValue{true}
 {
-    // Create properties with accessors ...
-    addProperty<short>(
-        "short_value", this, 
-        &MyObject::getter, 
-        &MyObject::setter);
+    // Register properties with accessors ...
+    addProperty<int>(
+        "int_value", this,
+        &MyObject::intValue,
+        &MyObject::setIntValue);
 
-    // ... or with a value. The value will be stored inside the property.
-    addProperty<bool>("bool_value", true);
+    addProperty<MyEnum>(
+        "enum_value", this,
+        &MyObject::enumValue,
+        &MyObject::setEnumValue);
 
-    // Because `PropertyGroup` inherits from `AbstractProperty` as well, 
+    // Array properties have different accessor interfaces
+    addProperty<std::array<float, 3>>(
+        "float_array", this,
+        &MyObject::floatArrayAt,
+        &MyObject::setFloatArrayAt);
+
+    // Because `PropertyGroup` inherits from `AbstractProperty` as well,
     // you can nest them and thus create hierarchies.
-    PropertyGroup * subGroup = addGroup("sub_group");
-    
-    // Create your property elsewhere.
-    auto * floatProperty = new Property<float>("float_value", 0.32f);
-    subGroup->addProperty(floatProperty);
+    auto subGroup = addGroup("sub_group");
+
+    // Create your property elsewhere, e.g., via lambdas.
+    auto boolProperty = new Property<bool>("bool_value",
+        [this]() { return m_boolValue; },
+        [this](bool value) { m_boolValue = value; });
+
+    subGroup->addProperty(boolProperty);
 }
 ```
 
@@ -43,46 +70,46 @@ MyObject::MyObject()
 Once the properties are registered, they can be accessed in many different ways.
 
 ```C++
-MyObject object;
+auto object = MyObject{};
 
-// Access their value directly.
-short short_value = object.value<short>("short_value");
-short_value += 10;
-object.setValue<short>("short_value");
+// Access its value directly.
+auto intValue = object.value<int>("int_value");
+intValue += 10;
+object.setValue<int>("int_value", intValue);
 
 // Retrieve a generic AbstractProperty.
-AbstractProperty * boolProperty = object.property("bool_value");
+AbstractProperty * enumProperty = object.property("enum_value");
 
 // Access a nested property.
-Property<float> * floatProperty = object.property<float>("sub_group/float_value");
+Property<bool> * floatProperty = object.property<bool>("sub_group/bool_value");
 ```
 
 `PropertyGroup`s preserve the order in which the properties were added, so they can be accessed by indices.
 
 ```C++
-MyObject object;
+auto object = MyObject{};
 
 AbstractProperty * property = object.at(1);
-std::cout << property.name(); // >> "bool_property"
+std::cout << property->name() << std::endl; // >> "enum_value"
 ```
 
 ### 3. Iterating through properties
 There are `std::function`-based iterator functions to loop through all properties, all value properties, all groups or all collections (`PropertyGroup`s or `std::array` properties). These methods are not recursive.
 
 ```C++
-MyObject object;
+auto object = MyObject{};
 
-object.forEach([] (AbstractProperty & property) 
-    { 
-        std::cout << property.name() << std::endl; 
+object.forEach([] (AbstractProperty & property)
+    {
+        std::cout << property.name() << std::endl;
     });
-// >> "short_value" \n "bool_value" \n "sub_group" \n
+// >> "int_value" \n "enum_value" \n "float_array" \n "sub_group" \n
 
-object.forEachValue([] (AbstractValueProperty & property) 
-    { 
-        std::cout << property.toString() << std::endl 
+object.forEachValue([] (AbstractValueProperty & property)
+    {
+        std::cout << property.toString() << std::endl;
     });
-// >> -13 \n true \n
+// >> -13 \n Value1 \n (0.5, 1, 0.3) \n
 ```
 
 ___
